@@ -61,7 +61,7 @@ public class GeminiVisionService {
      *
      * @param imageBytes  raw bytes of the validated image
      * @param mimeTypeStr validated canonical MIME type (image/jpeg, image/png, image/webp)
-     * @param crop        selected crop name (Arecanut, Cocoa, or Pepper)
+     * @param crop        selected crop name (Arecanut, Cocoa, Pepper, Coconut, or Chili)
      * @param growthStage selected growth stage
      * @return model's visual description
      */

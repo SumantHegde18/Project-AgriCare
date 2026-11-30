@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * Module 5 — Parser for FieldWise farming-kb text and CSV files.
+ * Module 5 — Parser for the AgriCare farming knowledge base.
  * Discovers and parses [RECORD-ID] ... --- text records as well as tabular CSV datasets.
  */
 @Component
@@ -424,6 +424,8 @@ public class KnowledgeBaseParser {
         if (trimmed.equalsIgnoreCase("Arecanut")) return "Arecanut";
         if (trimmed.equalsIgnoreCase("Cocoa")) return "Cocoa";
         if (trimmed.equalsIgnoreCase("Pepper") || trimmed.equalsIgnoreCase("Black Pepper")) return "Pepper";
+        if (trimmed.equalsIgnoreCase("Coconut") || trimmed.equalsIgnoreCase("Coco Nut")) return "Coconut";
+        if (trimmed.equalsIgnoreCase("Chili") || trimmed.equalsIgnoreCase("Chilli")) return "Chili";
         return trimmed;
     }
 }

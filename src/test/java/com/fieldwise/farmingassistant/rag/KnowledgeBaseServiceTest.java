@@ -57,7 +57,7 @@ class KnowledgeBaseServiceTest {
     @Test
     @DisplayName("Should retrieve documents strictly matching requested crop with full metadata and sources")
     void testCropFilteredRetrievalWithSources() {
-        knowledgeBaseService.setIndexed(true, 54);
+        knowledgeBaseService.setIndexed(true, 97);
 
         Document docAreca = new Document(
                 "ARECANUT-DISEASE-001",
@@ -96,7 +96,7 @@ class KnowledgeBaseServiceTest {
     @Test
     @DisplayName("Should return empty list cleanly when vector store returns no matching records")
     void testNoRelevantResultsReturnsEmptyList() {
-        knowledgeBaseService.setIndexed(true, 54);
+        knowledgeBaseService.setIndexed(true, 97);
 
         when(vectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of());
 
@@ -109,7 +109,7 @@ class KnowledgeBaseServiceTest {
     @Test
     @DisplayName("Should include crop, stage, and symptoms in semantic search query without forced region")
     void testRetrievalQueryIncludesCropStageAndSymptomsWithoutForcedRegion() {
-        knowledgeBaseService.setIndexed(true, 54);
+        knowledgeBaseService.setIndexed(true, 97);
         Document arecaDoc = new Document("ARECANUT-DISEASE-001", "Koleroga details", Map.of("crop", "Arecanut"));
         when(vectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of(arecaDoc));
 
@@ -127,7 +127,7 @@ class KnowledgeBaseServiceTest {
     @Test
     @DisplayName("Should prevent cross-crop results even if vector store returns mixed documents")
     void testPreventionOfCrossCropResults() {
-        knowledgeBaseService.setIndexed(true, 54);
+        knowledgeBaseService.setIndexed(true, 97);
 
         Document arecaDoc = new Document("ARECANUT-001", "Areca details", Map.of("crop", "Arecanut"));
         Document cocoaDoc = new Document("COCOA-001", "Cocoa details", Map.of("crop", "Cocoa"));
@@ -164,7 +164,7 @@ class KnowledgeBaseServiceTest {
     @Test
     @DisplayName("Should translate 429 quota error during similaritySearch into GeminiApiException")
     void testQuotaExceededDuringSearchThrows429() {
-        knowledgeBaseService.setIndexed(true, 54);
+        knowledgeBaseService.setIndexed(true, 97);
         when(vectorStore.similaritySearch(any(SearchRequest.class)))
                 .thenThrow(new RuntimeException("429 RESOURCE_EXHAUSTED: Embedding quota exceeded"));
 
@@ -180,6 +180,31 @@ class KnowledgeBaseServiceTest {
     void testUnindexedStoreThrowsException() {
         assertThrows(IllegalStateException.class, () ->
                 knowledgeBaseService.retrieveEvidence("Pepper", "Vegetative", "Leaf yellowing", 3));
+    }
+
+    @Test
+    @DisplayName("Should provide crop-filtered corpus evidence while startup indexing is still in progress")
+    void testCorpusFallbackDuringStartup(@TempDir Path tempDir) throws Exception {
+        Path csvPath = tempDir.resolve("startup-fallback.csv");
+        Files.writeString(csvPath, """
+                record_id,crop,botanical_name,disorder_name,category,affected_parts,peak_season_or_conditions,symptoms,management_suggestions,source_publication,source_section,source_url,evidence_status
+                AREC-FALLBACK-001,Arecanut,Areca catechu,Fruit rot,Fungal Disease,Nuts,Monsoon,Water-soaked lesions on nuts,Remove fallen nuts,ICAR-CPCRI,Rot,https://cpcri.gov.in,Documented
+                """, StandardCharsets.UTF_8);
+
+        ResourcePatternResolver resolver = mock(ResourcePatternResolver.class);
+        when(resolver.getResources(KnowledgeBaseService.KB_RESOURCE_PATTERN))
+                .thenReturn(new Resource[]{new FileSystemResource(csvPath)});
+
+        KnowledgeBaseService fallbackService = new KnowledgeBaseService(
+                vectorStore, new KnowledgeBaseParser(), resolver);
+        fallbackService.indexOnStartup();
+        fallbackService.setIndexed(false, 0);
+
+        List<Document> evidence = fallbackService.retrieveEvidence(
+                "Arecanut", "Fruiting", "Fruit rot", 3);
+        assertEquals(1, evidence.size());
+        assertEquals("AREC-FALLBACK-001", evidence.get(0).getId());
+        assertEquals("Arecanut", evidence.get(0).getMetadata().get("crop"));
     }
 
     @Test

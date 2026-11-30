@@ -182,7 +182,7 @@ class KnowledgeBaseParserTest {
         Resource[] resources = resolver.getResources("classpath*:data/farming-kb/**/*.csv");
 
         assertTrue(resources.length > 0, "Classpath must contain knowledge base files under data/farming-kb");
-        assertEquals(15, resources.length, "Classpath must contain exactly 15 CSV resources under data/farming-kb");
+        assertEquals(25, resources.length, "Classpath must contain exactly 25 CSV resources under data/farming-kb");
         for (Resource res : resources) {
             assertNotNull(res.getFilename());
             assertTrue(res.getFilename().endsWith(".csv"), "Runtime discovery must discover CSV files only: " + res.getFilename());
@@ -191,7 +191,7 @@ class KnowledgeBaseParserTest {
         List<KnowledgeRecord> records = parser.parseAll(resources);
         assertNotNull(records);
         assertFalse(records.isEmpty(), "Parsed records must not be empty");
-        assertEquals(54, records.size(), "Should parse exactly 54 total records across the 15 CSV files");
+        assertEquals(97, records.size(), "Should parse exactly 97 total records across the 25 CSV files");
 
         Set<String> cropsFound = new HashSet<>();
         Set<String> ids = new HashSet<>();
@@ -218,6 +218,8 @@ class KnowledgeBaseParserTest {
         assertTrue(cropsFound.contains("Arecanut"), "Arecanut records must be present in knowledge base");
         assertTrue(cropsFound.contains("Cocoa"), "Cocoa records must be present in knowledge base");
         assertTrue(cropsFound.contains("Pepper"), "Pepper records must be present in knowledge base");
+        assertTrue(cropsFound.contains("Coconut"), "Coconut records must be present in knowledge base");
+        assertTrue(cropsFound.contains("Chili"), "Chili records must be present in knowledge base");
     }
 
     @Test
@@ -225,7 +227,7 @@ class KnowledgeBaseParserTest {
     void testClasspathDiscoveryLoadsCsvOnlyWithoutTxt() throws Exception {
         PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
         Resource[] csvResources = resolver.getResources(com.fieldwise.farmingassistant.service.KnowledgeBaseService.KB_RESOURCE_PATTERN);
-        assertEquals(15, csvResources.length, "Must find exactly 15 CSV resources");
+        assertEquals(25, csvResources.length, "Must find exactly 25 CSV resources");
         Resource[] txtResources = resolver.getResources("classpath*:data/farming-kb/**/*.txt");
         assertEquals(0, txtResources.length, "Must find 0 TXT resources in farming-kb");
     }

@@ -21,7 +21,8 @@ import java.util.Set;
 @RequestMapping("/api/chat")
 public class FarmingChatController {
 
-    private static final Set<String> SUPPORTED_CROPS = Set.of("Arecanut", "Cocoa", "Pepper");
+    private static final Set<String> SUPPORTED_CROPS =
+            Set.of("Arecanut", "Cocoa", "Pepper", "Coconut", "Coco Nut", "Chili", "Chilli");
     private static final int MAX_CROP_LENGTH = 50;
     private static final int MAX_STAGE_LENGTH = 50;
     private static final int MAX_SYMPTOMS_LENGTH = 2000;
@@ -59,8 +60,15 @@ public class FarmingChatController {
 
         if (matchedCrop == null) {
             return ResponseEntity.badRequest().body(FarmingChatResponse.error(
-                    "Unsupported crop: '" + crop + "'. FieldWise only supports Arecanut, Cocoa, and Black Pepper."
+                    "Unsupported crop: '" + crop + "'. AgriCare supports Arecanut, Cocoa, Black Pepper, Coconut, and Chili."
             ));
+        }
+        if ("Coco Nut".equalsIgnoreCase(matchedCrop)) {
+            matchedCrop = "Coconut";
+        } else if ("Chilli".equalsIgnoreCase(matchedCrop)) {
+            matchedCrop = "Chili";
+        } else if ("Black Pepper".equalsIgnoreCase(matchedCrop)) {
+            matchedCrop = "Pepper";
         }
 
         // Validate growth stage

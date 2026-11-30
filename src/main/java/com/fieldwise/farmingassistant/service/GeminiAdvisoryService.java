@@ -184,7 +184,7 @@ public class GeminiAdvisoryService {
             }
 
             return """
-                You are FieldWise, an AI sustainable farming assistant specializing exclusively in Arecanut, Cocoa, and Black Pepper (Piper nigrum).
+                You are AgriCare, an AI plant disease detection and treatment recommendation assistant specializing in Arecanut, Cocoa, Black Pepper (Piper nigrum), Coconut (Cocos nucifera), and Chili (Capsicum annuum).
                 Note: Pepper means Black Pepper (Piper nigrum), not bell pepper (Capsicum).
 
                 Task:
@@ -229,7 +229,7 @@ public class GeminiAdvisoryService {
 
         // Case 2: No relevant records retrieved
         return """
-            You are FieldWise, an AI sustainable farming assistant specializing exclusively in Arecanut, Cocoa, and Black Pepper (Piper nigrum).
+            You are AgriCare, an AI plant disease detection and treatment recommendation assistant specializing in Arecanut, Cocoa, Black Pepper (Piper nigrum), Coconut (Cocos nucifera), and Chili (Capsicum annuum).
             Note: Pepper means Black Pepper (Piper nigrum), not bell pepper (Capsicum).
 
             Task:

@@ -63,8 +63,8 @@ class FarmingAssistantApplicationTests {
     private KnowledgeBaseService knowledgeBaseService;
 
     @Test
-    void contextLoadsAndIndexesAll54CsvRecords() {
+    void contextLoadsAndIndexesAll97CsvRecords() {
         assertTrue(knowledgeBaseService.isIndexed(), "Knowledge base should index cleanly on startup");
-        assertEquals(54, knowledgeBaseService.getIndexedCount(), "All 54 CSV records should be indexed");
+        assertEquals(97, knowledgeBaseService.getIndexedCount(), "All 97 CSV records should be indexed");
     }
 }

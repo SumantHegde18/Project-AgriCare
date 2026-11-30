@@ -97,6 +97,36 @@ class FarmingChatControllerTest {
     }
 
     @Test
+    @DisplayName("Should return 200 OK for valid crop Coconut")
+    void testValidCropCoconut() throws Exception {
+        when(advisoryService.generateFarmingAdvice(eq("Coconut"), anyString(), anyString()))
+                .thenReturn("Coconut advice");
+
+        FarmingChatRequest request = new FarmingChatRequest("Coconut", "Fruiting", "Yellowing fronds observed");
+
+        mockMvc.perform(post("/api/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.crop").value("Coconut"));
+    }
+
+    @Test
+    @DisplayName("Should return 200 OK for valid crop Chili")
+    void testValidCropChili() throws Exception {
+        when(advisoryService.generateFarmingAdvice(eq("Chili"), anyString(), anyString()))
+                .thenReturn("Chili advice");
+
+        FarmingChatRequest request = new FarmingChatRequest("Chilli", "Vegetative", "Leaf curl observed");
+
+        mockMvc.perform(post("/api/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.crop").value("Chili"));
+    }
+
+    @Test
     @DisplayName("Should return 400 Bad Request for unsupported crop Tomato")
     void testUnsupportedCropTomato() throws Exception {
         FarmingChatRequest request = new FarmingChatRequest("Tomato", "Vegetative", "Yellow curl leaves");
@@ -106,7 +136,7 @@ class FarmingChatControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value("ERROR"))
-                .andExpect(jsonPath("$.error").value("Unsupported crop: 'Tomato'. FieldWise only supports Arecanut, Cocoa, and Black Pepper."));
+                .andExpect(jsonPath("$.error").value("Unsupported crop: 'Tomato'. AgriCare supports Arecanut, Cocoa, Black Pepper, Coconut, and Chili."));
     }
 
     @Test
@@ -119,7 +149,7 @@ class FarmingChatControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value("ERROR"))
-                .andExpect(jsonPath("$.error").value("Unsupported crop: 'Wheat'. FieldWise only supports Arecanut, Cocoa, and Black Pepper."));
+                .andExpect(jsonPath("$.error").value("Unsupported crop: 'Wheat'. AgriCare supports Arecanut, Cocoa, Black Pepper, Coconut, and Chili."));
     }
 
     @Test

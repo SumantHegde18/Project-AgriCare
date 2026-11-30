@@ -75,6 +75,7 @@ public class KnowledgeBaseService {
     private boolean loadedFromCache = false;
     private String indexingError = null;
     private HttpStatus indexingErrorStatus = HttpStatus.SERVICE_UNAVAILABLE;
+    private List<Document> corpusDocuments = Collections.emptyList();
 
     @Autowired
     public KnowledgeBaseService(
@@ -169,7 +170,7 @@ public class KnowledgeBaseService {
     @EventListener(ApplicationReadyEvent.class)
     public void indexOnStartup() {
         try {
-            logger.info("Initializing FieldWise knowledge base from classpath (CSV only)...");
+            logger.info("Initializing AgriCare knowledge base from classpath (CSV only)...");
             Resource[] rawResources = resourceResolver.getResources(KB_RESOURCE_PATTERN);
             Resource[] sortedResources = sortResourcesDeterministically(rawResources);
 
@@ -177,6 +178,8 @@ public class KnowledgeBaseService {
             List<Document> documents = records.stream()
                     .map(KnowledgeRecord::toDocument)
                     .toList();
+            this.corpusDocuments = documents;
+            this.indexedCount = documents.size();
 
             if (vectorStore instanceof SimpleVectorStore simpleVectorStore && cacheDir != null) {
                 String fingerprint = computeCorpusFingerprint(sortedResources, embeddingModelName, embeddingDimensions);
@@ -212,7 +215,7 @@ public class KnowledgeBaseService {
             this.indexedCount = documents.size();
             this.indexingError = null;
             this.indexingErrorStatus = HttpStatus.SERVICE_UNAVAILABLE;
-            logger.info("FieldWise knowledge base successfully indexed ({} records).", indexedCount);
+            logger.info("AgriCare knowledge base successfully indexed ({} records).", indexedCount);
         } catch (Exception e) {
             GeminiApiException translated = GeminiApiException.fromException("Knowledge base embedding", e);
             this.indexed = false;
@@ -394,7 +397,7 @@ public class KnowledgeBaseService {
      * Retrieves relevant evidence documents strictly filtered to the specified crop.
      * Never triggers corpus re-embedding during user requests.
      *
-     * @param crop        crop name (Arecanut, Cocoa, or Pepper)
+     * @param crop        crop name (Arecanut, Cocoa, Pepper, Coconut, or Chili)
      * @param growthStage growth stage
      * @param symptoms    farmer's described symptoms / question
      * @param topK        number of records to retrieve
@@ -405,6 +408,9 @@ public class KnowledgeBaseService {
             throw new GeminiApiException(indexingError, indexingErrorStatus);
         }
         if (!indexed || indexedCount == 0) {
+            if (!corpusDocuments.isEmpty()) {
+                return retrieveEvidenceFromCorpus(crop, growthStage, symptoms, topK);
+            }
             throw new IllegalStateException("Knowledge base has not been indexed yet.");
         }
 
@@ -438,6 +444,50 @@ public class KnowledgeBaseService {
             logger.error("Error during similarity search: {}", e.getMessage(), e);
             throw GeminiApiException.fromException("Knowledge base vector search", e);
         }
+    }
+
+    private List<Document> retrieveEvidenceFromCorpus(
+            String crop,
+            String growthStage,
+            String symptoms,
+            int topK
+    ) {
+        String normalizedCrop = crop == null ? "" : crop.trim();
+        String query = String.join(" ", growthStage == null ? "" : growthStage,
+                symptoms == null ? "" : symptoms).toLowerCase();
+
+        List<String> terms = Arrays.stream(query.split("[^a-z0-9]+"))
+                .filter(term -> term.length() >= 3)
+                .distinct()
+                .toList();
+
+        return corpusDocuments.stream()
+                .filter(doc -> {
+                    Object docCrop = doc.getMetadata().get("crop");
+                    return docCrop != null
+                            && docCrop.toString().equalsIgnoreCase(normalizedCrop);
+                })
+                .map(doc -> new ScoredDocument(doc, scoreDocument(doc, terms)))
+                .sorted(Comparator.comparingInt(ScoredDocument::score).reversed()
+                        .thenComparing(scored -> scored.document().getId()))
+                .limit(Math.max(1, topK))
+                .map(ScoredDocument::document)
+                .toList();
+    }
+
+    private int scoreDocument(Document document, List<String> terms) {
+        String searchable = (document.getText() + " " + document.getMetadata().values())
+                .toLowerCase();
+        int score = 0;
+        for (String term : terms) {
+            if (searchable.contains(term)) {
+                score++;
+            }
+        }
+        return score;
+    }
+
+    private record ScoredDocument(Document document, int score) {
     }
 
     // Getters and testing helpers

@@ -4,7 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /**
- * Module 2 — Serves the FieldWise homepage.
+ * Module 2 — Serves the AgriCare homepage.
  */
 @Controller
 public class HomeController {

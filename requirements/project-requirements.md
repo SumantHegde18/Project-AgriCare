@@ -1,8 +1,8 @@
-# FieldWise Project Requirements
+# AgriCare Project Requirements
 
 ## Functional requirements
 
-- Support only Arecanut, Cocoa, and Black Pepper, for farmers in Karnataka.
+- Support Arecanut, Cocoa, Black Pepper, Coconut, and Chili, for farmers in Karnataka.
 - Accept crop, growth stage, symptoms, and an optional image; do not collect optional district/taluk, soil or soil-test details, recent weather, or irrigation/drainage input fields from farmers.
 - Track source provenance separately from Karnataka applicability at the knowledge-record level. Do not treat a source organization's location as proof that its information is either applicable or inapplicable to Karnataka.
 - Distinguish Karnataka-supported guidance, regional guidance requiring local validation, and unverified claims at the internal knowledge-record level. Do not present regional or unverified recommendations as established or Karnataka-validated advice.

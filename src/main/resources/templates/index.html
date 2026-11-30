@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>FieldWise — AI Sustainable Farming Assistant</title>
+    <title>AgriCare — Plant Disease Detection</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}"/>
 </head>
 <body>
@@ -12,10 +12,13 @@
      HEADER
 ══════════════════════════════════════════ -->
 <header class="header">
-    <span class="header-logo">🌿</span>
-    <div>
-        <div class="header-title">FieldWise</div>
-        <div class="header-subtitle">AI Sustainable Farming Assistant — Prompt Engineering Project</div>
+    <a class="brand" href="/" aria-label="AgriCare home">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span class="brand-name">AgriCare</span>
+    </a>
+    <div class="header-status">
+        <span class="status-dot"></span>
+        <span>AI advisory online</span>
     </div>
 </header>
 
@@ -23,25 +26,34 @@
      MAIN CONTENT
 ══════════════════════════════════════════ -->
 <main class="main">
-
-    <!-- Project description -->
-    <div class="description-card">
-        <p>
-            FieldWise helps farmers with Arecanut, Cocoa, and Black Pepper problems.
-            Describe symptoms for structured, eco-friendly guidance.
-            Pepper means Black Pepper, not bell pepper.
-        </p>
-        <div class="crop-tags">
-            <span class="crop-tag">🌴 Arecanut</span>
-            <span class="crop-tag">🍫 Cocoa</span>
-            <span class="crop-tag">🌶 Black Pepper</span>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">Crop health intelligence</span>
+            <h1>AgriCare – Plant Disease Detection and Treatment Recommendation System</h1>
+            <p>Upload a crop image or describe symptoms to receive clear, crop-specific guidance.</p>
+            <div class="crop-tags">
+                <span class="crop-tag">🌴 Arecanut</span>
+                <span class="crop-tag">🍫 Cocoa</span>
+                <span class="crop-tag">🌶 Black Pepper</span>
+                <span class="crop-tag">🥥 Coconut</span>
+                <span class="crop-tag">🌶️ Chili</span>
+            </div>
         </div>
-    </div>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="leaf leaf-one">🌿</div>
+            <div class="leaf leaf-two">🌱</div>
+            <div class="scan-ring"></div>
+        </div>
+    </section>
 
     <!-- ── INPUT FORM ── -->
     <div class="card">
         <div class="card-title">
-            🌾 Describe Your Crop Problem
+            <span class="card-title-icon">🌾</span>
+            <div>
+                <span>Crop assessment</span>
+                <small>Tell us what you are seeing</small>
+            </div>
         </div>
 
         <form id="farmForm" novalidate>
@@ -55,6 +67,8 @@
                         <option value="Arecanut">🌴 Arecanut</option>
                         <option value="Cocoa">🍫 Cocoa</option>
                         <option value="Pepper">🌶 Black Pepper</option>
+                        <option value="Coconut">🥥 Coconut</option>
+                        <option value="Chili">🌶️ Chili</option>
                     </select>
                     <span class="field-error" id="cropError" style="color:#c62828;font-size:0.78rem;display:none;">Please select a crop.</span>
                 </div>
@@ -88,11 +102,11 @@
             <!-- Row 3: Image upload (full width) -->
             <div class="form-row">
                 <div class="form-group form-full">
-                    <label>Upload Image (optional)</label>
+                    <label>Plant image <span class="optional-label">Optional</span></label>
                     <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
                         <input type="file" id="imageInput" name="image" accept="image/jpeg,image/png,image/webp"/>
                         <div class="upload-icon">📷</div>
-                        <div class="upload-text">Click to upload or drag & drop</div>
+                        <div class="upload-text">Drop an image here or <strong>browse</strong></div>
                         <div class="upload-hint">JPG, PNG, WEBP — max 5 MB</div>
                     </div>
                     <div id="imagePreview">
@@ -139,7 +153,8 @@
 
 <!-- Footer -->
 <footer class="footer">
-    FieldWise — AI Sustainable Farming Assistant &nbsp;|&nbsp; Crops: Arecanut · Cocoa · Black Pepper
+    <strong>AgriCare</strong>
+    <span>Plant health, made clearer</span>
 </footer>
 
 <script th:src="@{/js/app.js}" defer></script>

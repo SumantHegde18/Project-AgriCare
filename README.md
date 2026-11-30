@@ -1,6 +1,6 @@
-# FieldWise
+# AgriCare
 
-FieldWise is an AI-assisted agricultural advisory web application for **Arecanut, Cocoa, and Black Pepper**. It combines text queries and crop/leaf image scanning with Google Gemini multimodal vision and retrieval-augmented generation (RAG) to produce structured, evidence-grounded advice.
+AgriCare is an AI-assisted plant disease detection and treatment recommendation system for **Arecanut, Cocoa, Black Pepper, Coconut, and Chili**. It combines text queries and crop/leaf image scanning with Google Gemini multimodal vision and retrieval-augmented generation (RAG) to produce structured, evidence-grounded advice.
 
 ## Features
 
@@ -38,10 +38,12 @@ FieldWise is an AI-assisted agricultural advisory web application for **Arecanut
 - Arecanut
 - Cocoa
 - Black Pepper (`Pepper` in API requests)
+- Coconut
+- Chili (`Chilli` is normalized to `Chili`)
 
 ## Knowledge Base
 
-The runtime knowledge base contains 15 CSV resources and 54 records:
+The runtime knowledge base contains 25 CSV resources and 97 records:
 
 | Crop | Diseases | Cultivation | Pests | Nutrition | Irrigation |
 |---|---:|---:|---:|---:|---:|
@@ -128,7 +130,7 @@ The tests cover CSV parsing and metadata mapping, CSV-only corpus discovery, `Si
 
 ## Safety and Limitations
 
-FieldWise is a decision-support application, not a replacement for an agricultural professional. Its prompts and response filtering:
+AgriCare is a decision-support application, not a replacement for an agricultural professional. Its prompts and response filtering:
 
 - Present possible causes rather than confirmed diagnoses
 - Avoid unsupported pesticide doses or chemical schedules
@@ -139,8 +141,8 @@ FieldWise is a decision-support application, not a replacement for an agricultur
 
 ## Resume Summary
 
-Developed FieldWise, a Java 21 and Spring AI agricultural advisory platform for Arecanut, Cocoa, and Black Pepper. Integrated Google Gemini multimodal vision and language models with a 54-record CSV knowledge base, crop-filtered RAG retrieval, SHA-256-cached `SimpleVectorStore` persistence, image scanning, structured reporting, and automated JUnit coverage.
+Developed AgriCare, a Java 21 and Spring AI plant disease detection and treatment recommendation platform for Arecanut, Cocoa, Black Pepper, Coconut, and Chili. Integrated Google Gemini multimodal vision and language models with a 97-record CSV knowledge base, crop-filtered RAG retrieval, SHA-256-cached `SimpleVectorStore` persistence, image scanning, structured reporting, and automated JUnit coverage.
 
 ## Resume Bullet
 
-Built a Spring Boot agricultural assistant combining Google Gemini multimodal image analysis, RAG over a 54-record CSV knowledge base, disk-cached vector indexing, crop-specific retrieval, image validation, and structured advisory reports for Arecanut, Cocoa, and Black Pepper.
+Built a Spring Boot agricultural assistant combining Google Gemini multimodal image analysis, RAG over a 97-record CSV knowledge base, disk-cached vector indexing, crop-specific retrieval, image validation, and structured advisory reports for Arecanut, Cocoa, Black Pepper, Coconut, and Chili.
